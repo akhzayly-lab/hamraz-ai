@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Hamraz AI | همراز</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#f1f5f9;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px;background:#121d30;border-bottom:1px solid #26364d}
+h1{margin:0;color:#8ee6c0;font-size:25px}
+header p{color:#aab8ca;font-size:13px}
+main{max-width:720px;margin:auto;padding:18px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+nav button,.action{border:1px solid #34445d;background:#18263b;color:white;border-radius:12px;padding:13px 5px;font-size:14px}
+nav button.active{background:#176b56;border-color:#36bd91}
+.panel{background:#121d30;border:1px solid #293a52;border-radius:17px;padding:18px;margin-bottom:15px}
+h2{font-size:19px;margin-top:0}
+p{line-height:1.9;color:#bdc9d8}
+textarea{width:100%;min-height:115px;background:#0b1424;color:white;border:1px solid #40516a;border-radius:12px;padding:13px;font:14px Tahoma;resize:vertical}
+.action{background:#16785b;border:0;margin-top:12px;width:100%;font-weight:bold}
+.note{font-size:12px;color:#a9b7c8}
+.status{color:#f4c77a;font-size:13px}
+.hidden{display:none}
+footer{text-align:center;color:#7f91a9;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ همراز AI</h1>
+<p>دستیار هوشمند شخصی تو</p>
+</header>
+<main>
+<nav>
+<button class="active" onclick="showTab('chat',this)">💬 گفتگو</button>
+<button onclick="showTab('image',this)">🎨 ساخت عکس</button>
+<button onclick="showTab('video',this)">🎬 ساخت ویدئو</button>
+</nav>
+
+<section id="chat" class="panel">
+<h2>💬 گفت‌وگو با همراز</h2>
+<p>اینجا مرکز گفت‌وگوی هوشمند همراز است.</p>
+<textarea placeholder="پیام خود را بنویس..."></textarea>
+<button class="action" onclick="alert('اتصال موتور گفت‌وگو هنوز راه‌اندازی نشده است.')">ارسال پیام</button>
+<p class="note">اتصال به مدل آفلاین و آنلاین در مرحله بعد انجام می‌شود.</p>
+</section>
+
+<section id="image" class="panel hidden">
+<h2>🎨 استودیوی تولید تصویر</h2>
+<p>ایده یا تصویری را که می‌خواهی بسازی توصیف کن.</p>
+<textarea placeholder="مثلاً: یک جنگل اسرارآمیز در سبک فانتزی سینمایی..."></textarea>
+<button class="action" onclick="alert('برای تولید واقعی تصویر باید سرویس تصویرساز را متصل کنیم.')">ساخت تصویر</button>
+<p class="status">وضعیت: سرویس تولید تصویر هنوز متصل نشده است.</p>
+</section>
+
+<section id="video" class="panel hidden">
+<h2>🎬 استودیوی تولید ویدئو</h2>
+<p>صحنه یا داستان ویدئوی موردنظرت را توصیف کن.</p>
+<textarea placeholder="مثلاً: دوربین آرام از میان یک شهر فانتزی عبور می‌کند..."></textarea>
+<button class="action" onclick="alert('برای تولید واقعی ویدئو باید سرویس ویدئوساز را متصل کنیم.')">ساخت ویدئو</button>
+<p class="status">وضعیت: سرویس تولید ویدئو هنوز متصل نشده است.</p>
+</section>
+</main>
+<footer>Hamraz AI · نسخه آزمایشی اولیه</footer>
+<script>
+function showTab(id,button){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+</script>
+</body>
+</html>
